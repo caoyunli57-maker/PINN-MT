@@ -1,0 +1,70 @@
+seed: 123
+output_path: data/ten_layer_dataset_structured.npz
+num_train: 256
+num_test: 48
+frequencies_hz:
+  - 0.1
+  - 0.316227766
+  - 1.0
+  - 3.16227766
+  - 10.0
+  - 31.6227766
+  - 100.0
+  - 316.227766
+  - 1000.0
+depth:
+  z_max_m: 12000.0
+  n_depths: 384
+modeling:
+  num_layers: 10
+models:
+  train:
+    sampling_mode: structured
+    modes:
+      - name: descending_resistive
+        weight: 0.34
+        base_rho_ohm_m: [35.0, 45.0, 60.0, 85.0, 120.0, 180.0, 260.0, 380.0, 560.0, 820.0]
+        base_thickness_m: [60.0, 90.0, 120.0, 170.0, 240.0, 340.0, 500.0, 760.0, 1150.0]
+        log10_rho_std: 0.08
+        log10_h_std: 0.07
+        smooth_strength: 0.55
+      - name: conductive_channel
+        weight: 0.33
+        base_rho_ohm_m: [180.0, 160.0, 120.0, 35.0, 12.0, 18.0, 80.0, 180.0, 360.0, 650.0]
+        base_thickness_m: [50.0, 80.0, 110.0, 150.0, 210.0, 320.0, 470.0, 720.0, 1050.0]
+        log10_rho_std: 0.10
+        log10_h_std: 0.08
+        smooth_strength: 0.45
+      - name: alternating_stack
+        weight: 0.33
+        base_rho_ohm_m: [45.0, 220.0, 70.0, 280.0, 95.0, 340.0, 130.0, 460.0, 180.0, 700.0]
+        base_thickness_m: [55.0, 75.0, 95.0, 130.0, 180.0, 260.0, 390.0, 620.0, 920.0]
+        log10_rho_std: 0.08
+        log10_h_std: 0.07
+        smooth_strength: 0.25
+  test:
+    sampling_mode: structured
+    modes:
+      - name: descending_resistive
+        weight: 0.34
+        base_rho_ohm_m: [35.0, 45.0, 60.0, 85.0, 120.0, 180.0, 260.0, 380.0, 560.0, 820.0]
+        base_thickness_m: [60.0, 90.0, 120.0, 170.0, 240.0, 340.0, 500.0, 760.0, 1150.0]
+        log10_rho_std: 0.08
+        log10_h_std: 0.07
+        smooth_strength: 0.55
+      - name: conductive_channel
+        weight: 0.33
+        base_rho_ohm_m: [180.0, 160.0, 120.0, 35.0, 12.0, 18.0, 80.0, 180.0, 360.0, 650.0]
+        base_thickness_m: [50.0, 80.0, 110.0, 150.0, 210.0, 320.0, 470.0, 720.0, 1050.0]
+        log10_rho_std: 0.10
+        log10_h_std: 0.08
+        smooth_strength: 0.45
+      - name: alternating_stack
+        weight: 0.33
+        base_rho_ohm_m: [45.0, 220.0, 70.0, 280.0, 95.0, 340.0, 130.0, 460.0, 180.0, 700.0]
+        base_thickness_m: [55.0, 75.0, 95.0, 130.0, 180.0, 260.0, 390.0, 620.0, 920.0]
+        log10_rho_std: 0.08
+        log10_h_std: 0.07
+        smooth_strength: 0.25
+noise:
+  relative_gaussian_std: 0.0

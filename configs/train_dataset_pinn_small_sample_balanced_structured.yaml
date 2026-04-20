@@ -1,0 +1,88 @@
+seed: 123
+device: cpu
+dataset_path: data/ten_layer_dataset_structured.npz
+output_dir: outputs/dataset_pinn_small_sample_balanced_structured
+data:
+  val_fraction: 0.2
+  max_train_samples: 32
+training:
+  epochs: 240
+  batch_size: 8
+  lr: 0.0008
+  weight_decay: 0.00001
+  gradient_clip_norm: 1.0
+  print_every: 20
+  n_collocation_per_frequency: 8
+  early_stopping_patience: 80
+  scheduler:
+    name: reduce_on_plateau
+    factor: 0.5
+    patience: 20
+    min_lr: 0.00001
+network:
+  parameter_hidden_dim: 128
+  parameter_num_hidden_layers: 4
+  field_hidden_dim: 96
+  field_num_hidden_layers: 4
+  hard_constraint_alpha: 4.0
+  frequency_embedding_scale: 1.0
+parameterization:
+  transition_half_width_m: 80.0
+weights:
+  param: 0.7
+  physics: 1.0
+  field_data: 0.01
+  field_consistency: 0.05
+  pde: 0.02
+  upper_bc: 0.01
+  lower_bc: 0.01
+selection_weights:
+  param: 0.2
+  physics: 1.0
+  field_data: 0.01
+  field_consistency: 0.02
+  pde: 0.02
+  upper_bc: 0.0
+  lower_bc: 0.02
+staged_training:
+  enabled: true
+  stages:
+    - name: parameter_pretrain
+      epochs: 60
+      train_parameter_net: true
+      train_field_net: false
+      weights:
+        param: 1.0
+        physics: 0.5
+        field_data: 0.0
+        field_consistency: 0.0
+        pde: 0.0
+        upper_bc: 0.0
+        lower_bc: 0.0
+    - name: field_warmup
+      epochs: 60
+      train_parameter_net: false
+      train_field_net: true
+      weights:
+        param: 0.0
+        physics: 0.0
+        field_data: 0.02
+        field_consistency: 0.3
+        pde: 0.15
+        upper_bc: 0.05
+        lower_bc: 0.05
+    - name: joint_finetune
+      epochs: 120
+      train_parameter_net: true
+      train_field_net: true
+      weights:
+        param: 0.7
+        physics: 1.0
+        field_data: 0.01
+        field_consistency: 0.05
+        pde: 0.02
+        upper_bc: 0.01
+        lower_bc: 0.01
+model_bounds:
+  rho_ohm_m: [1.0, 3000.0]
+  thickness_m: [20.0, 3000.0]

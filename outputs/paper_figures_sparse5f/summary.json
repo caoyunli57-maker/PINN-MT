@@ -1,0 +1,12 @@
+{
+  "scenario_name": "sparse5f",
+  "split": "test",
+  "sample_index": 0,
+  "artifacts": [
+    "threeway_metrics.png",
+    "test_sample_000_response.png",
+    "test_sample_000_resistivity_shallow.png",
+    "test_sample_000_resistivity_full.png",
+    "test_sample_000_thickness.png"
+  ]
+}

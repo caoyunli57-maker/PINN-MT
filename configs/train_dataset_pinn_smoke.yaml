@@ -1,0 +1,72 @@
+seed: 123
+device: cpu
+dataset_path: data/ten_layer_dataset.npz
+output_dir: outputs/dataset_pinn_smoke
+data:
+  val_fraction: 0.2
+  max_train_samples: 64
+training:
+  epochs: 20
+  batch_size: 16
+  lr: 0.001
+  gradient_clip_norm: 1.0
+  print_every: 5
+  n_collocation_per_frequency: 2
+network:
+  parameter_hidden_dim: 128
+  parameter_num_hidden_layers: 4
+  field_hidden_dim: 64
+  field_num_hidden_layers: 3
+  hard_constraint_alpha: 4.0
+  frequency_embedding_scale: 1.0
+parameterization:
+  transition_half_width_m: 40.0
+weights:
+  param: 1.0
+  physics: 0.5
+  field_data: 0.002
+  pde: 0.00005
+  upper_bc: 0.0005
+  lower_bc: 0.0000005
+selection_weights:
+  param: 1.0
+  physics: 0.5
+  field_data: 0.0
+  pde: 0.0
+  upper_bc: 0.0
+  lower_bc: 0.0
+staged_training:
+  enabled: true
+  stages:
+    - name: parameter_pretrain
+      epochs: 12
+      train_parameter_net: true
+      train_field_net: false
+      weights:
+        field_data: 0.0
+        pde: 0.0
+        upper_bc: 0.0
+        lower_bc: 0.0
+    - name: field_warmup
+      epochs: 4
+      train_parameter_net: false
+      train_field_net: true
+      weights:
+        param: 0.0
+        physics: 0.0
+        field_data: 0.003
+        pde: 0.0001
+        upper_bc: 0.001
+        lower_bc: 0.000001
+    - name: joint_finetune
+      epochs: 4
+      train_parameter_net: true
+      train_field_net: true
+      weights:
+        field_data: 0.001
+        pde: 0.00002
+        upper_bc: 0.0002
+        lower_bc: 0.0000002
+model_bounds:
+  rho_ohm_m: [1.0, 3000.0]
+  thickness_m: [20.0, 3000.0]

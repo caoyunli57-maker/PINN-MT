@@ -1,0 +1,62 @@
+seed: 123
+output_path: data/ten_layer_dataset_noise5.npz
+num_train: 256
+num_test: 48
+frequencies_hz:
+  - 0.1
+  - 0.316227766
+  - 1.0
+  - 3.16227766
+  - 10.0
+  - 31.6227766
+  - 100.0
+  - 316.227766
+  - 1000.0
+depth:
+  z_max_m: 12000.0
+  n_depths: 384
+modeling:
+  num_layers: 10
+models:
+  train:
+    rho1_range_ohm_m: [10.0, 300.0]
+    rho2_range_ohm_m: [10.0, 400.0]
+    rho3_range_ohm_m: [10.0, 500.0]
+    rho4_range_ohm_m: [5.0, 600.0]
+    rho5_range_ohm_m: [5.0, 800.0]
+    rho6_range_ohm_m: [5.0, 800.0]
+    rho7_range_ohm_m: [10.0, 900.0]
+    rho8_range_ohm_m: [10.0, 1000.0]
+    rho9_range_ohm_m: [20.0, 1200.0]
+    rho10_range_ohm_m: [20.0, 1500.0]
+    h1_range_m: [30.0, 120.0]
+    h2_range_m: [40.0, 160.0]
+    h3_range_m: [50.0, 220.0]
+    h4_range_m: [60.0, 300.0]
+    h5_range_m: [80.0, 420.0]
+    h6_range_m: [100.0, 600.0]
+    h7_range_m: [150.0, 850.0]
+    h8_range_m: [220.0, 1200.0]
+    h9_range_m: [300.0, 1800.0]
+  test:
+    rho1_range_ohm_m: [10.0, 300.0]
+    rho2_range_ohm_m: [10.0, 400.0]
+    rho3_range_ohm_m: [10.0, 500.0]
+    rho4_range_ohm_m: [5.0, 600.0]
+    rho5_range_ohm_m: [5.0, 800.0]
+    rho6_range_ohm_m: [5.0, 800.0]
+    rho7_range_ohm_m: [10.0, 900.0]
+    rho8_range_ohm_m: [10.0, 1000.0]
+    rho9_range_ohm_m: [20.0, 1200.0]
+    rho10_range_ohm_m: [20.0, 1500.0]
+    h1_range_m: [30.0, 120.0]
+    h2_range_m: [40.0, 160.0]
+    h3_range_m: [50.0, 220.0]
+    h4_range_m: [60.0, 300.0]
+    h5_range_m: [80.0, 420.0]
+    h6_range_m: [100.0, 600.0]
+    h7_range_m: [150.0, 850.0]
+    h8_range_m: [220.0, 1200.0]
+    h9_range_m: [300.0, 1800.0]
+noise:
+  relative_gaussian_std: 0.05

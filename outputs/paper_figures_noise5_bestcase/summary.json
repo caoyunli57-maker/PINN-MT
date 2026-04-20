@@ -1,0 +1,12 @@
+{
+  "scenario_name": "noise5",
+  "split": "test",
+  "sample_index": 13,
+  "artifacts": [
+    "threeway_metrics.png",
+    "test_sample_013_response.png",
+    "test_sample_013_resistivity_shallow.png",
+    "test_sample_013_resistivity_full.png",
+    "test_sample_013_thickness.png"
+  ]
+}

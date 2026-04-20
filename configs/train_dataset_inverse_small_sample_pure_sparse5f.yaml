@@ -1,0 +1,23 @@
+seed: 123
+device: cpu
+dataset_path: data/ten_layer_dataset_sparse5f.npz
+output_dir: outputs/dataset_inverse_small_sample_pure_sparse5f
+data:
+  val_fraction: 0.2
+  max_train_samples: 32
+training:
+  epochs: 250
+  batch_size: 8
+  lr: 0.001
+  gradient_clip_norm: 1.0
+  print_every: 20
+  early_stopping_patience: 60
+network:
+  hidden_dim: 192
+  num_hidden_layers: 5
+weights:
+  param: 1.0
+  physics: 0.0
+model_bounds:
+  rho_ohm_m: [1.0, 3000.0]
+  thickness_m: [20.0, 3000.0]
